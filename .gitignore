@@ -1,0 +1,6 @@
+
+cat << 'EOF' > ~/dotfiles/.gitignore
+# Ignorer le dossier runtime de Helix (grammaires compilées & sources)
+helix/runtime/
+.DS_Store
+EOF
