@@ -1,0 +1,74 @@
+[[snippets]]
+trigger = "mv"
+description = "Move (pseudo)"
+body = "mv ${1:rd}, ${2:rs}"
+
+[[snippets]]
+trigger = "li"
+description = "Load Immediate (pseudo)"
+body = "li ${1:rd}, ${2:imm}"
+
+[[snippets]]
+trigger = "la"
+description = "Load Address (pseudo)"
+body = "la ${1:rd}, ${2:label}"
+
+[[snippets]]
+trigger = "ret"
+description = "Return (pseudo)"
+body = "ret"
+
+[[snippets]]
+trigger = "j"
+description = "Jump (pseudo)"
+body = "j ${1:label}"
+
+[[snippets]]
+trigger = "call"
+description = "Call function (pseudo)"
+body = "call ${1:func}"
+
+[[snippets]]
+trigger = "nop"
+description = "No Operation"
+body = "nop"
+
+[[snippets]]
+trigger = "bgt"
+description = "Branch >"
+body = "bgt ${1:rs1}, ${2:rs2}, ${3:label}"
+
+[[snippets]]
+trigger = "ble"
+description = "Branch <="
+body = "ble ${1:rs1}, ${2:rs2}, ${3:label}"
+
+[[snippets]]
+trigger = "beqz"
+description = "Branch == 0"
+body = "beqz ${1:rs}, ${2:label}"
+
+[[snippets]]
+trigger = "bnez"
+description = "Branch != 0"
+body = "bnez ${1:rs}, ${2:label}"
+
+[[snippets]]
+trigger = "blez"
+description = "Branch <= 0"
+body = "blez ${1:rs}, ${2:label}"
+
+[[snippets]]
+trigger = "bgez"
+description = "Branch >= 0"
+body = "bgez ${1:rs}, ${2:label}"
+
+[[snippets]]
+trigger = "bltz"
+description = "Branch < 0"
+body = "bltz ${1:rs}, ${2:label}"
+
+[[snippets]]
+trigger = "bgtz"
+description = "Branch > 0"
+body = "bgtz ${1:rs}, ${2:label}"

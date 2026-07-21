@@ -1,0 +1,49 @@
+# 1. Configuration du Serveur LSP
+[language-server.asm-lsp]
+command = "asm-lsp"
+
+# 2. Définition du Langage (Nom = riscv)
+[[language]]
+name = "riscv"
+scope = "source.riscv"
+injection-regex = "riscv"
+file-types = ["s", "S", "asm", "riscv"]
+roots = []
+comment-token = "#"
+indent = { tab-width = 4, unit = "\t" }
+language-servers = [ "asm-lsp" ]
+
+# 3. Configuration de la Grammaire
+[[grammar]]
+name = "riscv"
+source = { git = "git@github.com:omeyenburg/tree-sitter-riscv.git", rev = "main" }
+
+[[language]]
+name = "prolog"
+scope = "source.prolog"
+injection-regex = "prolog"
+file-types = ["pl", "pro", "prolog"]
+comment-token = "%"
+
+# Note the brackets around the name and the plural key
+language-servers = [ { name = "prolog-lsp" } ]
+
+[language-server.prolog-lsp]
+command = "swipl"
+# On utilise lsp_server:main au lieu de prolog_lsp:stderr_main
+args = ["-g", "use_module(library(lsp_server)), lsp_server:main", "-t", "halt"]
+
+[[language]]
+name = "rust"
+formatter = { command = "rustfmt" }
+auto-format = true
+
+[language-server.rust-analyzer.config]
+checkOnSave = { command = "clippy" }   # clippy à la place de check
+cargo = { allFeatures = true }
+procMacro = { enable = true }
+inlayHints.bindingModeHints.enable = true
+inlayHints.closingBraceHints.minLines = 10
+inlayHints.chainingHints.enable = true
+inlayHints.parameterHints.enable = true
+inlayHints.typeHints.enable = true
